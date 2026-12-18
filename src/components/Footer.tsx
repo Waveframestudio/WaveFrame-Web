@@ -40,14 +40,14 @@ export function Footer() {
     ? [
       { label: "Proyectos", href: "#projects" },
       { label: "Nosotros", href: "#about" },
-      { label: "Cómo Trabajamos", href: "#story" },
+      { label: "Cómo Trabajamos", href: "#showcase" },
       { label: "FAQ", href: "/faq" },
       { label: "Contacto", href: "https://wa.me/5491163704522" }
     ]
     : [
       { label: "Projects", href: "#projects" },
       { label: "About Us", href: "#about" },
-      { label: "How We Work", href: "#story" },
+      { label: "How We Work", href: "#showcase" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "https://wa.me/5491163704522" }
     ]

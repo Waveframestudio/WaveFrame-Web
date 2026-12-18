@@ -59,7 +59,7 @@ export function FallbackOrb() {
     <div className="absolute inset-0 flex items-center justify-center">
       <div className="relative w-64 h-64">
         <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary to-chart-2 rounded-full shadow-[0_0_100px_rgba(var(--primary),0.5)] animate-float" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary to-chart-2 rounded-full shadow-[0_0_100px_oklch(0.78_0.16_195_/_0.5)] animate-float" />
       </div>
     </div>
   )
@@ -85,15 +85,12 @@ export function Hero() {
   const phrases = language === 'es' ? phrasesES : phrasesEN
   
   const webGLAvailable = useWebGLSupport()
-  const [currentPhrase, setCurrentPhrase] = useState(phrases[0])
+  const [phraseIndex] = useState(() => Math.floor(Math.random() * phrasesES.length))
+  const currentPhrase = phrases[phraseIndex] ?? phrases[0]
   const titleRef = useRef<HTMLHeadingElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // Pick a random phrase on mount
-    const randomIdx = Math.floor(Math.random() * phrases.length)
-    setCurrentPhrase(phrases[randomIdx])
-
     const ctx = gsap.context(() => {
       // 1. Initial State
       gsap.set([".title-reveal", ".hero-description", ".hero-cta", ".scroll-indicator"], {
@@ -218,7 +215,7 @@ export function Hero() {
           </div>
 
           <button
-            onClick={() => document.getElementById('story')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             className="hero-cta px-4 py-2 md:py-5 font-black text-white/50 hover:text-white transition-colors tracking-widest uppercase text-[8px] md:text-xs whitespace-nowrap"
           >
             {t('hero.cta.how')}

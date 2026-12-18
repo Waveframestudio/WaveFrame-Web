@@ -331,8 +331,8 @@ export function Features() {
           {/* CTA Link / Button direct engagement */}
           <div className="pt-4">
             <a 
-              href="#contact" 
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary font-bold text-sm border border-primary/30 shadow-[0_0_20px_rgba(var(--primary),0.2)] transition-all duration-300 group"
+              href="#cta" 
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary font-bold text-sm border border-primary/30 shadow-[0_0_20px_oklch(0.78_0.16_195_/_0.2)] transition-all duration-300 group"
             >
               <span>{language === 'es' ? 'Hablemos de tu proyecto' : 'Let\'s talk about your project'}</span>
               <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -389,7 +389,7 @@ export function Features() {
                     
                     <div className="relative z-10 space-y-6">
                       <div className="flex items-center justify-between">
-                        <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500 border border-primary/20 shadow-[0_0_20px_rgba(var(--primary),0.1)]">
+                        <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500 border border-primary/20 shadow-[0_0_20px_oklch(0.78_0.16_195_/_0.1)]">
                           {f.icon}
                         </div>
                         <span className="text-[11px] font-bold text-white/50 bg-white/5 px-3 py-1 rounded-full border border-white/10">

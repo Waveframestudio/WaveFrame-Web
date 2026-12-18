@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react"
+import { Link } from "react-router-dom"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useLanguage } from "@/lib/LanguageContext"
@@ -87,23 +88,10 @@ export function ProjectsSection() {
 
 function ProjectCard({ project }: { project: ProjectItem }) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const cardClassName = "group relative block w-[300px] md:w-[450px] h-[200px] md:h-[280px] flex-shrink-0 rounded-2xl md:rounded-3xl overflow-hidden bg-white/5 border border-white/10"
 
-  return (
-    <a 
-      href={project.link}
-      onMouseEnter={() => {
-        if (videoRef.current) {
-          videoRef.current.play().catch(() => {})
-        }
-      }}
-      onMouseLeave={() => {
-        if (videoRef.current) {
-          videoRef.current.pause()
-          videoRef.current.currentTime = 0.5
-        }
-      }}
-      className="group relative block w-[300px] md:w-[450px] h-[200px] md:h-[280px] flex-shrink-0 rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white/5 border border-white/10"
-    >
+  const content = (
+    <>
       {project.video ? (
         <video 
           ref={videoRef}
@@ -128,6 +116,48 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">{project.name}</h3>
         <div className="mt-3 h-[2px] w-12 bg-primary transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-700 delay-100" />
       </div>
+    </>
+  )
+
+  const mediaHandlers = {
+    onMouseEnter: () => {
+      if (videoRef.current) {
+        videoRef.current.play().catch(() => {})
+      }
+    },
+    onMouseLeave: () => {
+      if (videoRef.current) {
+        videoRef.current.pause()
+        videoRef.current.currentTime = 0.5
+      }
+    },
+  }
+
+  if (project.link === "#") {
+    return (
+      <div {...mediaHandlers} className={`${cardClassName} cursor-default`}>
+        {content}
+      </div>
+    )
+  }
+
+  if (project.link.startsWith("/")) {
+    return (
+      <Link to={project.link} {...mediaHandlers} className={`${cardClassName} cursor-pointer`}>
+        {content}
+      </Link>
+    )
+  }
+
+  return (
+    <a
+      href={project.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      {...mediaHandlers}
+      className={`${cardClassName} cursor-pointer`}
+    >
+      {content}
     </a>
   )
 }
