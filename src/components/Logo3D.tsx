@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
-import { useGLTF, Float, Environment, Center } from "@react-three/drei"
+import { useGLTF, Float, Environment, Lightformer, Center } from "@react-three/drei"
 import * as THREE from "three"
 
 export function Logo3DModel() {
@@ -36,7 +36,10 @@ export function Logo3DModel() {
           rotation={[0, 0, 0]}
         />
       </Float>
-      <Environment preset="city" />
+      <Environment resolution={128} frames={1}>
+        <Lightformer form="rect" intensity={2} color="#3dd6f5" position={[4, 4, 4]} scale={[5, 5, 1]} />
+        <Lightformer form="rect" intensity={1.5} color="#6040ff" position={[-4, -2, 3]} scale={[5, 5, 1]} />
+      </Environment>
     </Center>
   )
 }

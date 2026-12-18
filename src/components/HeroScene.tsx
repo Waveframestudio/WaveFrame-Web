@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { Float, Environment, MeshTransmissionMaterial, Sparkles, PerspectiveCamera, Trail } from "@react-three/drei"
+import { Float, Environment, Lightformer, MeshTransmissionMaterial, Sparkles, PerspectiveCamera, Trail } from "@react-three/drei"
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing"
 import * as THREE from "three"
 import { gsap } from "gsap"
@@ -139,12 +139,17 @@ function OrbitingRing({ radius, speed, rotX, color, offset = 0 }: { radius: numb
   )
 }
 
-export function HeroScene({ paused = false }: { paused?: boolean }) {
+export function HeroScene({ paused = false, onReady }: { paused?: boolean; onReady?: () => void }) {
   const isMobile = useIsMobile()
 
   return (
     <Canvas 
       frameloop={paused ? "never" : "always"}
+      onCreated={() => {
+        if (onReady) {
+          requestAnimationFrame(() => onReady())
+        }
+      }}
       gl={{ 
         antialias: true, 
         alpha: true, 
@@ -175,7 +180,11 @@ export function HeroScene({ paused = false }: { paused?: boolean }) {
       
       <Sparkles count={isMobile ? 15 : 30} scale={15} size={2} speed={0.4} opacity={0.3} color="#3dd6f5" />
       
-      <Environment preset="night" />
+      <Environment resolution={256} frames={1}>
+        <Lightformer form="ring" intensity={2} color="#3dd6f5" position={[0, 5, -5]} scale={8} />
+        <Lightformer form="rect" intensity={1.5} color="#6040ff" position={[-6, -2, 3]} scale={[6, 6, 1]} />
+        <Lightformer form="rect" intensity={1.2} color="#ffffff" position={[6, 3, 4]} scale={[4, 4, 1]} />
+      </Environment>
       
       <EffectComposer enableNormalPass={false} multisampling={isMobile ? 0 : 8}>
         <Bloom luminanceThreshold={1} mipmapBlur intensity={1.5} radius={0.2} />

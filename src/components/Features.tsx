@@ -8,21 +8,21 @@ import { useGSAP } from "@gsap/react"
 gsap.registerPlugin(ScrollTrigger)
 
 const targetAudienceES = [
-  { label: "Startups & Emprendedores", icon: "🚀" },
-  { label: "Coaches, Consultores & Agencias", icon: "🎯" },
-  { label: "Empresas de Servicios & Logística", icon: "💼" },
-  { label: "Marcas E-Commerce & Retail", icon: "🛍️" },
-  { label: "PyMEs & Empresas en Crecimiento", icon: "🏢" },
-  { label: "Plantas Industriales & Fábricas", icon: "🏭" }
+  { label: "Startups & Emprendedores", icon: "01" },
+  { label: "Consultores & Agencias", icon: "02" },
+  { label: "Servicios & Logística", icon: "03" },
+  { label: "E-Commerce & Retail", icon: "04" },
+  { label: "PyMEs en Crecimiento", icon: "05" },
+  { label: "Industria & Manufactura", icon: "06" }
 ]
 
 const targetAudienceEN = [
-  { label: "Startups & Entrepreneurs", icon: "🚀" },
-  { label: "Coaches, Consultants & Agencies", icon: "🎯" },
-  { label: "Service & Logistics Companies", icon: "💼" },
-  { label: "E-Commerce & Retail Brands", icon: "🛍️" },
-  { label: "SMEs & Growing Businesses", icon: "🏢" },
-  { label: "Industrial Plants & Factories", icon: "🏭" }
+  { label: "Startups & Founders", icon: "01" },
+  { label: "Consultants & Agencies", icon: "02" },
+  { label: "Services & Logistics", icon: "03" },
+  { label: "E-Commerce & Retail", icon: "04" },
+  { label: "Growing SMEs", icon: "05" },
+  { label: "Industry & Manufacturing", icon: "06" }
 ]
 
 const featuresES = [
@@ -37,7 +37,7 @@ const featuresES = [
     ),
     title: "Landing Pages de Alta Conversión",
     desc: "Páginas web ultra rápidas diseñadas con estrategia visual para captar leads, impulsar campañas publicitarias y convertir visitas en clientes activos.",
-    metric: "Máxima Conversión",
+    metric: "Foco en Conversión",
   },
   {
     tag: "E-Commerce", 
@@ -76,7 +76,7 @@ const featuresES = [
     ),
     title: "Sistemas Industriales & ERPs",
     desc: "Software de gestión empresarial e industrial para control de stock, procesos operativos y automatización interna adaptado al 100% a tu empresa.",
-    metric: "Control Total",
+    metric: "ERP / CRM Integrado",
   },
   {
     tag: "Automatización", 
@@ -89,7 +89,7 @@ const featuresES = [
     ),
     title: "Bots de Automatización & ATC",
     desc: "Desarrollamos bots inteligentes de atención al cliente (ATC) e integraciones de automatización que responden dudas, agendan citas y operan 24/7 sin descanso.",
-    metric: "Eficiencia 24/7",
+    metric: "Atención Automatizada",
   },
   {
     tag: "All-in-One", 
@@ -102,7 +102,7 @@ const featuresES = [
     ),
     title: "Hosting Cloud, Mantenimiento & Email",
     desc: "Servicio integral de servidores ultra veloces, seguridad continua, correos corporativos y soporte para mantener tu ecosistema web óptimo siempre.",
-    metric: "99.9% Uptime",
+    metric: "Cloud & Seguridad",
   },
 ]
 
@@ -118,7 +118,7 @@ const featuresEN = [
     ),
     title: "High-Converting Landing Pages",
     desc: "Ultra-fast web pages designed with visual strategy to capture leads, boost ad campaigns, and turn visits into active clients.",
-    metric: "Max Conversion",
+    metric: "Conversion Focus",
   },
   {
     tag: "E-Commerce", 
@@ -157,7 +157,7 @@ const featuresEN = [
     ),
     title: "Industrial Systems & Custom ERPs",
     desc: "Industrial and business management software for stock control, operational workflows, and internal automation.",
-    metric: "Total Control",
+    metric: "Integrated ERP / CRM",
   },
   {
     tag: "Automation", 
@@ -170,7 +170,7 @@ const featuresEN = [
     ),
     title: "Automation Bots & Customer Care",
     desc: "We build smart customer support (ATC) bots and automation integrations that handle inquiries, schedule appointments, and run 24/7.",
-    metric: "24/7 Efficiency",
+    metric: "Automated Support",
   },
   {
     tag: "All-in-One", 
@@ -183,7 +183,7 @@ const featuresEN = [
     ),
     title: "Cloud Hosting, Maintenance & Email",
     desc: "Full-service package including ultra-fast servers, continuous security, corporate emails, and ongoing support.",
-    metric: "99.9% Uptime",
+    metric: "Cloud & Security",
   },
 ]
 
@@ -195,45 +195,42 @@ export function Features() {
   const isMobile = useIsMobile()
 
   useGSAP(() => {
-    // Sliding animation for audience chips from alternating sides
     const chips = document.querySelectorAll(".audience-chip")
     chips.forEach((chip, i) => {
-      const fromX = i % 2 === 0 ? -100 : 100
+      const fromX = i % 2 === 0 ? -36 : 36
       gsap.fromTo(
         chip,
         { opacity: 0, x: fromX },
         {
           opacity: 1,
           x: 0,
-          duration: 0.9,
-          ease: "back.out(1.4)",
+          duration: 0.6,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: chip,
             start: "top 90%",
           },
-          delay: (i % 3) * 0.1,
+          delay: (i % 3) * 0.06,
         }
       )
     })
 
     gsap.fromTo(
       ".feature-card",
-      { opacity: 0, y: 40, rotateX: -15 },
+      { opacity: 0, y: 28 },
       {
         opacity: 1,
         y: 0,
-        rotateX: 0,
-        duration: 1.2,
-        ease: "power4.out",
-        stagger: 0.15,
-        scrollTrigger: { trigger: ".features-grid", start: "top 80%" },
+        duration: 0.75,
+        ease: "power3.out",
+        stagger: 0.1,
+        scrollTrigger: { trigger: ".features-grid", start: "top 82%" },
       }
     )
 
     // Mobile horizontal animation: start at last card and scroll smoothly to the first card
     const gridContainer = document.querySelector(".features-grid") as HTMLElement | null
     if (gridContainer) {
-      // Set initial scroll to end once layout renders
       setTimeout(() => {
         if (gridContainer) {
           const maxScroll = gridContainer.scrollWidth - gridContainer.clientWidth
@@ -243,7 +240,7 @@ export function Features() {
 
             gsap.to(scrollObj, {
               x: 0,
-              duration: 1.8,
+              duration: 1.4,
               ease: "power3.inOut",
               onUpdate: () => {
                 gridContainer.scrollLeft = scrollObj.x
@@ -259,40 +256,44 @@ export function Features() {
       }, 100)
     }
 
+    const cleanups: Array<() => void> = []
     if (!isMobile) {
       const cards = document.querySelectorAll(".feature-card")
       cards.forEach((card) => {
         const inner = card.querySelector(".tilt-inner")
         if (!inner) return
-        
-        card.addEventListener("mousemove", (e: any) => {
+
+        const rxTo = gsap.quickTo(inner, "rotateX", { duration: 0.35, ease: "power3.out" })
+        const ryTo = gsap.quickTo(inner, "rotateY", { duration: 0.35, ease: "power3.out" })
+        const scaleTo = gsap.quickTo(inner, "scale", { duration: 0.35, ease: "power3.out" })
+
+        const onMove = (e: Event) => {
+          const me = e as MouseEvent
           const rect = card.getBoundingClientRect()
-          const x = e.clientX - rect.left
-          const y = e.clientY - rect.top
-          const centerX = rect.width / 2
-          const centerY = rect.height / 2
-          const rotateX = (y - centerY) / 10
-          const rotateY = (centerX - x) / 10
+          const x = me.clientX - rect.left
+          const y = me.clientY - rect.top
+          rxTo((y - rect.height / 2) / 14)
+          ryTo((rect.width / 2 - x) / 14)
+          scaleTo(1.015)
+        }
 
-          gsap.to(inner, {
-            rotateX: rotateX,
-            rotateY: rotateY,
-            scale: 1.02,
-            duration: 0.5,
-            ease: "power3.out",
-          })
-        })
+        const onLeave = () => {
+          rxTo(0)
+          ryTo(0)
+          scaleTo(1)
+        }
 
-        card.addEventListener("mouseleave", () => {
-          gsap.to(inner, {
-            rotateX: 0,
-            rotateY: 0,
-            scale: 1,
-            duration: 0.5,
-            ease: "power3.out",
-          })
+        card.addEventListener("mousemove", onMove)
+        card.addEventListener("mouseleave", onLeave)
+        cleanups.push(() => {
+          card.removeEventListener("mousemove", onMove)
+          card.removeEventListener("mouseleave", onLeave)
         })
       })
+    }
+
+    return () => {
+      cleanups.forEach((fn) => fn())
     }
   }, { scope: sectionRef, dependencies: [isMobile] })
 
@@ -353,7 +354,7 @@ export function Features() {
                 key={i}
                 className="audience-chip glass px-4 py-2.5 rounded-2xl border border-white/10 flex items-center gap-2.5 text-white/90 text-sm font-semibold hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 shadow-lg shadow-black/20"
               >
-                <span>{aud.icon}</span>
+                <span className="font-mono text-[11px] text-primary/80">{aud.icon}</span>
                 <span>{aud.label}</span>
               </div>
             ))}
@@ -382,7 +383,7 @@ export function Features() {
                 className="feature-card group relative h-full flex-shrink-0 w-[85vw] sm:w-[380px] md:w-[450px] lg:w-auto snap-center"
                 style={{ transformStyle: "preserve-3d" }}
               >
-                <div className="tilt-inner relative h-full transition-transform duration-500" style={{ transformStyle: "preserve-3d" }}>
+                <div className="tilt-inner relative h-full" style={{ transformStyle: "preserve-3d" }}>
                   <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl" />
                   <div className="relative glass-card p-8 md:p-10 rounded-3xl border border-white/5 group-hover:border-white/20 transition-all duration-500 overflow-hidden h-full flex flex-col justify-between">
                     <div className={`absolute top-0 right-0 w-36 h-36 bg-gradient-to-br ${f.color} blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />

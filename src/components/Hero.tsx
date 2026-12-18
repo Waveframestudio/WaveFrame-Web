@@ -7,50 +7,26 @@ import { useInView } from "@/hooks/useInView"
 const HeroScene = lazy(() => import("./HeroScene").then((m) => ({ default: m.HeroScene })))
 
 export function HUD() {
-  const [latency, setLatency] = useState("0.02")
-  const [coords, setCoords] = useState({ lat: "34.0522", lng: "118.2437", alt: "42.1" })
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLatency((Math.random() * 0.14).toFixed(2))
-      setCoords({
-        lat: (34.0522 + (Math.random() - 0.5) * 0.001).toFixed(4),
-        lng: (118.2437 + (Math.random() - 0.5) * 0.001).toFixed(4),
-        alt: (42.1 + (Math.random() - 0.5) * 0.1).toFixed(1)
-      })
-    }, 2000)
-    return () => clearInterval(interval)
-  }, [])
-
   return (
     <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
-      {/* Top Left Status */}
-      <div className="hud-element absolute top-24 left-6 md:top-32 md:left-10 space-y-2 opacity-0">
+      {/* Subtle editorial frame */}
+      <div className="hud-element absolute top-24 left-6 md:top-32 md:left-10 space-y-1.5 opacity-0">
         <div className="flex items-center gap-2">
-          <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-[8px] md:text-[10px] font-bold tracking-[0.3em] uppercase text-white/40">Estado del Sistema</span>
+          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+          <span className="text-[9px] md:text-[10px] font-semibold tracking-[0.25em] uppercase text-white/40">
+            Buenos Aires · AR
+          </span>
         </div>
-        <div className="text-sm md:text-lg font-black text-white italic tracking-tighter">OPERATIVO // {latency}ms</div>
-        <div className="w-16 md:w-24 h-px bg-gradient-to-r from-primary/50 to-transparent" />
+        <div className="w-12 h-px bg-gradient-to-r from-primary/40 to-transparent" />
       </div>
 
-      {/* Bottom Right Data */}
-      <div className="hud-element absolute bottom-24 right-6 md:bottom-20 md:right-10 text-right space-y-2 opacity-0 hidden md:block">
-        <div className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/40">Flujo de Datos</div>
-        <div className="font-mono text-xs text-primary space-y-1">
-          <div>LAT: {coords.lat}° N</div>
-          <div>LNG: {coords.lng}° W</div>
-          <div>ALT: {coords.alt}km</div>
+      <div className="hud-element absolute bottom-24 right-6 md:bottom-20 md:right-10 text-right space-y-1 opacity-0 hidden md:block">
+        <div className="text-[10px] font-semibold tracking-[0.25em] uppercase text-white/35">
+          WaveFrame Studio
         </div>
-        <div className="flex justify-end gap-1">
-          {[1, 2, 3, 4, 5].map(i => <div key={i} className="w-1 h-4 bg-white/10" style={{ animation: `pulse-height 2s infinite ${i * 0.2}s` }} />)}
+        <div className="font-mono text-[11px] text-white/50">
+          Web · Apps · Sistemas
         </div>
-      </div>
-
-      {/* Center Target */}
-      <div className="hud-element absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] max-w-[500px] max-h-[500px] border border-white/5 rounded-full opacity-0 hidden md:block">
-        <div className="absolute inset-0 border-t-2 border-primary/20 rounded-full animate-spin-slow" />
-        <div className="absolute inset-[10%] border-b-2 border-chart-2/20 rounded-full animate-spin-reverse" />
       </div>
     </div>
   )
@@ -68,15 +44,19 @@ export function FallbackOrb() {
 }
 
 const phrasesES = [
-  ["Redefinimos el", "Futuro"], ["Evolucionamos", "Ideas"], ["Impulsamos", "Visiones"], ["Forjamos", "Software"],
-  ["Ingeniería de", "Elite"], ["Arquitectura", "Digital"], ["Potenciamos", "Negocios"], ["Escalamos", "Sistemas"],
-  ["Transformación", "Radical"], ["Código de", "Vanguardia"], ["Desarrollamos", "Soluciones"],
+  ["Software", "a Medida"],
+  ["Productos", "Digitales"],
+  ["Diseño &", "Ingeniería"],
+  ["Sistemas que", "Escalan"],
+  ["Experiencias", "Web"],
 ]
 
 const phrasesEN = [
-  ["Redefining the", "Future"], ["Evolving", "Ideas"], ["Driving", "Visions"], ["Forging", "Software"],
-  ["Elite", "Engineering"], ["Digital", "Architecture"], ["Empowering", "Business"], ["Scaling", "Systems"],
-  ["Radical", "Transformation"], ["Cutting-edge", "Code"], ["Developing", "Solutions"],
+  ["Custom", "Software"],
+  ["Digital", "Products"],
+  ["Design &", "Engineering"],
+  ["Systems that", "Scale"],
+  ["Web", "Experiences"],
 ]
 
 import { useWebGLSupport, WebGLErrorBoundary } from "@/lib/webgl"
@@ -88,6 +68,7 @@ export function Hero() {
   
   const webGLAvailable = useWebGLSupport()
   const { ref: canvasInViewRef, inView: isHeroInView } = useInView("100px")
+  const [sceneReady, setSceneReady] = useState(false)
   const [phraseIndex] = useState(() => Math.floor(Math.random() * phrasesES.length))
   const currentPhrase = phrases[phraseIndex] ?? phrases[0]
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -100,42 +81,35 @@ export function Hero() {
         opacity: 0
       })
 
-      // 2. Entrance Timeline
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } })
+      // 2. Crisp Editorial Entrance Timeline
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } })
 
       tl.to(".hud-element", {
           opacity: 1,
-          duration: 1.5,
-          stagger: 0.2
+          duration: 0.7,
+          stagger: 0.1
         })
         .fromTo(".title-reveal",
-          { y: 100, skewY: 10, opacity: 0 },
-          { y: 0, skewY: 0, opacity: 1, duration: 1.5, stagger: 0.2 },
-          "-=1.2"
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, stagger: 0.12 },
+          "-=0.5"
         )
         .to(".hero-description", {
           opacity: 1,
           y: 0,
-          duration: 1.2
-        }, "-=1")
+          duration: 0.65
+        }, "-=0.45")
         .to(".scroll-indicator", {
           opacity: 1,
-          duration: 1.5
-        }, "-=1")
+          duration: 0.6
+        }, "-=0.45")
         .fromTo(".hero-cta",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 1, stagger: 0.1 },
-          "-=0.8"
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08 },
+          "-=0.4"
         )
 
-      // 3. Glitch Loop (Infinite)
-      const glitchTl = gsap.timeline({ repeat: -1, repeatDelay: 4 })
-      glitchTl
-        .to(".title-glitch", { skewX: 15, x: -5, duration: 0.1, color: "#3dd6f5" })
-        .to(".title-glitch", { skewX: -15, x: 5, duration: 0.1, color: "#ff4081" })
-        .to(".title-glitch", { skewX: 0, x: 0, duration: 0.1, color: "white" })
-
-      // 4. Parallax Mouse Move
+      // 3. Subtle Parallax Mouse Move
       const handleMouseMove = (e: MouseEvent) => {
         const { clientX, clientY } = e
         const xPos = (clientX / window.innerWidth - 0.5) * 30
@@ -168,11 +142,16 @@ export function Hero() {
 
       {/* 3D Scene - Only local on desktop */}
       {!isMobile && (
-        <div ref={canvasInViewRef} className="hero-canvas-container absolute inset-0 z-0 pointer-events-none">
+        <div
+          ref={canvasInViewRef}
+          className={`hero-canvas-container absolute inset-0 z-0 pointer-events-none transition-opacity duration-700 ${
+            !webGLAvailable || sceneReady ? "opacity-100" : "opacity-0"
+          }`}
+        >
           <WebGLErrorBoundary fallback={<FallbackOrb />}>
             {webGLAvailable ? (
-              <Suspense fallback={<FallbackOrb />}>
-                <HeroScene paused={!isHeroInView} />
+              <Suspense fallback={null}>
+                <HeroScene paused={!isHeroInView} onReady={() => setSceneReady(true)} />
               </Suspense>
             ) : (
               <FallbackOrb />
@@ -224,7 +203,7 @@ export function Hero() {
           </div>
 
           <button
-            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             className="hero-cta px-4 py-2 md:py-5 font-black text-white/50 hover:text-white transition-colors tracking-widest uppercase text-[8px] md:text-xs whitespace-nowrap"
           >
             {t('hero.cta.how')}

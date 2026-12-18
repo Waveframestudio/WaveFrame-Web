@@ -22,11 +22,13 @@ export function Navbar() {
   const langRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    gsap.fromTo(
-      navRef.current,
-      { opacity: 0, y: -40 },
-      { opacity: 1, y: 0, duration: 1.2, ease: "power4.out", delay: 0.8 }
-    )
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        navRef.current,
+        { opacity: 0, y: -16 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+      )
+    })
     const onScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener("scroll", onScroll, { passive: true })
 
@@ -38,6 +40,7 @@ export function Navbar() {
     document.addEventListener("mousedown", handleClickOutside)
     
     return () => {
+      ctx.revert()
       window.removeEventListener("scroll", onScroll)
       document.removeEventListener("mousedown", handleClickOutside)
     }

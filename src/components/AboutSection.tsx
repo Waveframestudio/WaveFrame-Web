@@ -20,10 +20,10 @@ export function AboutSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".about-reveal",
-        { opacity: 0, y: 30 },
+        { opacity: 0, y: 24 },
         {
-          opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: "power3.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 70%" },
+          opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: "power3.out",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 78%" },
         }
       )
     }, sectionRef)
@@ -72,30 +72,30 @@ export function AboutSection() {
             
             <p className="about-reveal text-xl text-white/50 leading-relaxed max-w-xl">
               {language === 'es' 
-                ? 'WaveFrame nace de la necesidad de romper con lo convencional. No somos una agencia más; somos un laboratorio de innovación donde la precisión técnica se funde con el diseño de vanguardia.'
-                : 'WaveFrame is born from the need to break with the conventional. We are not just another agency; we are an innovation lab where technical precision merges with avant-garde design.'}
+                ? 'WaveFrame combina criterio de diseño, ingeniería de software y automatización para construir productos digitales rápidos, mantenibles y pensados para escalar sin deuda técnica.'
+                : 'WaveFrame combines design craft, software engineering, and automation to build fast, maintainable digital products engineered to scale without technical debt.'}
             </p>
 
             <div className="about-reveal space-y-6 pt-4">
               <p className="text-white/70 font-medium italic border-l-2 border-primary pl-6">
                 {language === 'es'
-                  ? '"Nuestra misión es simple: forjar la infraestructura tecnológica que permita a las empresas más ambiciosas dominar su industria."'
-                  : '"Our mission is simple: to forge the technological infrastructure that allows the most ambitious companies to dominate their industry."'}
+                  ? '"Cada línea de código y cada decisión visual tienen un único propósito: resolver problemas reales de negocio con precisión."'
+                  : '"Every line of code and every visual decision serves one purpose: solving real business problems with precision."'}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3 md:gap-6">
             {(language === 'es' ? [
-              { title: "Precisión", desc: "Código limpio, escalable y optimizado al milisegundo." },
-              { title: "Innovación", desc: "Exploramos las fronteras de la IA y el desarrollo Web3." },
-              { title: "Compromiso", desc: "Tu éxito es nuestra única métrica de rendimiento." },
-              { title: "Diseño", desc: "Interfaces que cautivan y convierten desde el primer clic." },
+              { title: "Arquitectura", desc: "Código limpio, tipado y optimizado para carga real." },
+              { title: "Automatización", desc: "Integraciones con IA, bots y flujos que ahorran horas." },
+              { title: "Producto", desc: "Iteración ágil con entregas semanales verificables." },
+              { title: "Diseño UI/UX", desc: "Interfaces sobrias que guían al usuario a convertir." },
             ] : [
-              { title: "Precision", desc: "Clean, scalable code optimized to the millisecond." },
-              { title: "Innovation", desc: "We explore the frontiers of AI and Web3 development." },
-              { title: "Commitment", desc: "Your success is our only performance metric." },
-              { title: "Design", desc: "Interfaces that captivate and convert from the first click." },
+              { title: "Architecture", desc: "Clean, typed code optimized for real-world speed." },
+              { title: "Automation", desc: "AI integrations, bots, and workflows that save hours." },
+              { title: "Product", desc: "Agile iteration with verifiable weekly deliverables." },
+              { title: "UI/UX Design", desc: "Restrained interfaces built to guide user conversion." },
             ]).map((pillar) => (
               <div key={pillar.title} className="about-reveal glass p-4 md:p-8 rounded-2xl md:rounded-3xl border border-white/5 hover:border-primary/30 transition-all duration-500 group aspect-square flex flex-col justify-center lg:aspect-auto lg:block">
                 <div className="text-primary font-black mb-1 md:mb-4 tracking-widest uppercase text-[10px] md:text-sm lg:text-xs opacity-50 group-hover:opacity-100 transition-opacity">

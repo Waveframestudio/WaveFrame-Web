@@ -1,22 +1,38 @@
 import { StrictMode, useEffect } from "react"
 import { createRoot } from "react-dom/client"
 import Lenis from "lenis"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 import "./index.css"
 import App from "./App.tsx"
 import { LanguageProvider } from "./lib/LanguageContext"
 
+gsap.registerPlugin(ScrollTrigger)
+
 function Root() {
   useEffect(() => {
-    const lenis = new Lenis()
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (prefersReducedMotion) return
 
-    function raf(time: number) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+    })
+
+    lenis.on("scroll", ScrollTrigger.update)
+
+    const updateLenis = (time: number) => {
+      lenis.raf(time * 1000)
     }
 
-    requestAnimationFrame(raf)
-    return () => lenis.destroy()
+    gsap.ticker.add(updateLenis)
+    gsap.ticker.lagSmoothing(0)
+
+    return () => {
+      gsap.ticker.remove(updateLenis)
+      lenis.destroy()
+    }
   }, [])
 
   return (

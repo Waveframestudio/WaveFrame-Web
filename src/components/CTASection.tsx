@@ -2,7 +2,7 @@ import { useEffect, useRef, useMemo } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { Float, Environment, Sphere, MeshDistortMaterial, Points, PointMaterial } from "@react-three/drei"
+import { Float, Environment, Lightformer, Sphere, MeshDistortMaterial, Points, PointMaterial } from "@react-three/drei"
 import * as THREE from "three"
 import { useLanguage } from "@/lib/LanguageContext"
 import { useIsMobile } from "@/hooks/useIsMobile"
@@ -48,10 +48,10 @@ export function CTASection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".cta-item",
-        { opacity: 0, y: 50, rotateX: -30 },
+        { opacity: 0, y: 28 },
         {
-          opacity: 1, y: 0, rotateX: 0, duration: 1.2, stagger: 0.2, ease: "power4.out",
-          scrollTrigger: { trigger: contentRef.current, start: "top 80%" },
+          opacity: 1, y: 0, duration: 0.75, stagger: 0.1, ease: "power3.out",
+          scrollTrigger: { trigger: contentRef.current, start: "top 82%" },
         }
       )
     }, sectionRef)
@@ -75,7 +75,9 @@ export function CTASection() {
                   <MeshDistortMaterial color="#3dd6f5" speed={2} distort={0.6} roughness={0} metalness={1} transparent opacity={0.2} />
                 </Sphere>
               </Float>
-              <Environment preset="night" />
+              <Environment resolution={128} frames={1}>
+                <Lightformer form="ring" intensity={1.5} color="#3dd6f5" position={[0, 3, -4]} scale={6} />
+              </Environment>
             </Canvas>
           </WebGLErrorBoundary>
         )}
@@ -99,8 +101,8 @@ export function CTASection() {
 
         <p className="cta-item opacity-0 text-white/50 text-lg md:text-2xl leading-relaxed mb-10 md:mb-14 max-w-3xl mx-auto font-medium px-4">
           {language === 'es'
-            ? '¿Listo para dominar tu industria con tecnología de vanguardia? Agenda una sesión estratégica de 30 minutos y hagamos realidad tu próxima gran innovación.'
-            : 'Ready to dominate your industry with cutting-edge technology? Schedule a 30-minute strategic session and let\'s make your next great innovation a reality.'}
+            ? 'Contanos qué necesitás construir. En una llamada de 30 minutos definimos alcance técnico, tiempos reales de entrega y presupuesto.'
+            : 'Tell us what you need to build. In a 30-minute call we define technical scope, realistic timelines, and budget.'}
         </p>
 
         <div className="cta-item opacity-0 flex flex-row gap-3 md:gap-6 justify-center mb-16 md:mb-20 px-4">
@@ -112,21 +114,22 @@ export function CTASection() {
           </a>
         </div>
 
-        <div className="cta-item opacity-0 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto">
+        <div className="cta-item opacity-0 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto text-left">
           {(language === 'es' ? [
-            { label: "Tiempo Online", val: "100%" },
-            { label: "Protección", val: "Total" },
-            { label: "Regiones", val: "Global" },
-            { label: "Soporte", val: "24/7/365" },
+            { step: "01", label: "Discovery", val: "30 min" },
+            { step: "02", label: "Propuesta & Alcance", val: "48 hs" },
+            { step: "03", label: "Sprints Semanales", val: "Demos" },
+            { step: "04", label: "Entrega & Código", val: "100% Tuyo" },
           ] : [
-            { label: "Uptime", val: "100%" },
-            { label: "Protection", val: "Full" },
-            { label: "Regions", val: "Global" },
-            { label: "Support", val: "24/7/365" },
+            { step: "01", label: "Discovery Call", val: "30 min" },
+            { step: "02", label: "Scope & Proposal", val: "48 hrs" },
+            { step: "03", label: "Weekly Sprints", val: "Live Demos" },
+            { step: "04", label: "Handoff & Code", val: "Full Ownership" },
           ]).map((item) => (
-            <div key={item.label} className="glass p-4 md:p-6 rounded-2xl border border-white/5">
-              <div className="text-2xl md:text-3xl font-black text-white mb-1">{item.val}</div>
-              <div className="text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white/40">{item.label}</div>
+            <div key={item.step} className="glass p-4 md:p-6 rounded-2xl border border-white/5">
+              <div className="text-[10px] font-mono text-primary/70 mb-1">{item.step}</div>
+              <div className="text-xl md:text-2xl font-black text-white mb-1">{item.val}</div>
+              <div className="text-[9px] md:text-[10px] font-bold tracking-[0.18em] uppercase text-white/40">{item.label}</div>
             </div>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { Float, Environment } from "@react-three/drei"
+import { Float, Environment, Lightformer } from "@react-three/drei"
 import * as THREE from "three"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -79,17 +79,17 @@ export function Showcase() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(textRef.current, { opacity: 0, x: -60 }, {
-        opacity: 1, x: 0, duration: 1, ease: "power3.out",
-        scrollTrigger: { trigger: textRef.current, start: "top 75%" },
+      gsap.fromTo(textRef.current, { opacity: 0, x: -32 }, {
+        opacity: 1, x: 0, duration: 0.75, ease: "power3.out",
+        scrollTrigger: { trigger: textRef.current, start: "top 80%" },
       })
-      gsap.fromTo(visualRef.current, { opacity: 0, x: 60 }, {
-        opacity: 1, x: 0, duration: 1, ease: "power3.out",
-        scrollTrigger: { trigger: visualRef.current, start: "top 75%" },
+      gsap.fromTo(visualRef.current, { opacity: 0, x: 32 }, {
+        opacity: 1, x: 0, duration: 0.75, ease: "power3.out",
+        scrollTrigger: { trigger: visualRef.current, start: "top 80%" },
       })
-      gsap.fromTo(".showcase-stat", { opacity: 0, y: 30 }, {
-        opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.12,
-        scrollTrigger: { trigger: ".showcase-stats", start: "top 80%" },
+      gsap.fromTo(".showcase-stat", { opacity: 0, y: 20 }, {
+        opacity: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.08,
+        scrollTrigger: { trigger: ".showcase-stats", start: "top 85%" },
       })
     }, sectionRef)
     return () => ctx.revert()
@@ -164,21 +164,22 @@ export function Showcase() {
                     <Float speed={2} rotationIntensity={0.4} floatIntensity={0.5}>
                       <ShowcaseCube />
                     </Float>
-                    <Environment preset="night" />
+                    <Environment resolution={128} frames={1}>
+                      <Lightformer form="rect" intensity={1.8} color="#3dd6f5" position={[3, 3, 3]} scale={[4, 4, 1]} />
+                      <Lightformer form="rect" intensity={1.4} color="#6040ff" position={[-3, -3, 2]} scale={[4, 4, 1]} />
+                    </Environment>
                   </Canvas>
                 </WebGLErrorBoundary>
               ) : (
                 <CssCubeFallback />
               )}
               <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-4 left-4 text-xs font-mono text-primary/60">
-                  <div>WAVEFRAME_CORE v3.2.1</div>
-                  <div className="mt-0.5 text-primary/40">{language === 'es' ? 'ESTADO: EN LÍNEA' : 'STATUS: ONLINE'}</div>
+                <div className="absolute top-4 left-4 text-[10px] font-mono tracking-widest uppercase text-primary/60">
+                  <div>{language === 'es' ? 'Sistemas // Arquitectura Modular' : 'Systems // Modular Architecture'}</div>
                 </div>
-                <div className="absolute top-4 right-4 flex gap-1">
-                  {[...Array(3)].map((_, i) => (
-                    <div key={i} className="w-1.5 h-1.5 rounded-full bg-primary/50 animate-pulse-glow" style={{ animationDelay: `${i * 0.4}s` }} />
-                  ))}
+                <div className="absolute top-4 right-4 flex gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary/60" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 h-px bg-gradient-to-r from-primary/30 via-primary/60 to-primary/30" />
               </div>
@@ -187,9 +188,9 @@ export function Showcase() {
 
           <div className="showcase-stats grid grid-cols-3 gap-4">
             {[
-              { value: "+300%", label: language === 'es' ? "Eficiencia operativa" : "Operational Efficiency" },
-              { value: "100%", label: language === 'es' ? "Adaptado a tu negocio" : "Tailored to Your Business" },
-              { value: "99.99%", label: language === 'es' ? "Disponibilidad continua" : "Continuous Availability" },
+              { value: "100%", label: language === 'es' ? "Código a medida" : "Custom-built code" },
+              { value: "< 1s", label: language === 'es' ? "Carga optimizada" : "Optimized load" },
+              { value: "End-to-End", label: language === 'es' ? "Diseño + Despliegue" : "Design + Deploy" },
             ].map((stat, i) => (
               <div key={i} className="showcase-stat opacity-0 glass-card rounded-xl p-4 text-center">
                 <div className="text-2xl font-black text-gradient-static">{stat.value}</div>
