@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import { gsap } from "gsap"
-import { HeroScene } from "./HeroScene"
 import { useLanguage } from "@/lib/LanguageContext"
 import { useIsMobile } from "@/hooks/useIsMobile"
+import { useInView } from "@/hooks/useInView"
+
+const HeroScene = lazy(() => import("./HeroScene").then((m) => ({ default: m.HeroScene })))
 
 export function HUD() {
   const [latency, setLatency] = useState("0.02")
@@ -85,6 +87,7 @@ export function Hero() {
   const phrases = language === 'es' ? phrasesES : phrasesEN
   
   const webGLAvailable = useWebGLSupport()
+  const { ref: canvasInViewRef, inView: isHeroInView } = useInView("100px")
   const [phraseIndex] = useState(() => Math.floor(Math.random() * phrasesES.length))
   const currentPhrase = phrases[phraseIndex] ?? phrases[0]
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -165,9 +168,15 @@ export function Hero() {
 
       {/* 3D Scene - Only local on desktop */}
       {!isMobile && (
-        <div className="hero-canvas-container absolute inset-0 z-0 pointer-events-none">
+        <div ref={canvasInViewRef} className="hero-canvas-container absolute inset-0 z-0 pointer-events-none">
           <WebGLErrorBoundary fallback={<FallbackOrb />}>
-            {webGLAvailable ? <HeroScene /> : <FallbackOrb />}
+            {webGLAvailable ? (
+              <Suspense fallback={<FallbackOrb />}>
+                <HeroScene paused={!isHeroInView} />
+              </Suspense>
+            ) : (
+              <FallbackOrb />
+            )}
           </WebGLErrorBoundary>
         </div>
       )}

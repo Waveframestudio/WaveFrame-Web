@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { lazy, Suspense, useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom"
 import { Navbar } from "@/components/Navbar"
@@ -9,12 +9,12 @@ import { AboutSection } from "@/components/AboutSection"
 import { ProjectsSection } from "@/components/ProjectsSection"
 import { CTASection } from "@/components/CTASection"
 import { Footer } from "@/components/Footer"
-import { PrivacyPage } from "@/components/PrivacyPage"
-import { TermsPage } from "@/components/TermsPage"
-import { FAQPage } from "@/components/FAQPage"
-import { ProjectsLanding } from "@/components/ProjectsLanding"
-
 import { useIsMobile } from "@/hooks/useIsMobile"
+
+const PrivacyPage = lazy(() => import("@/components/PrivacyPage").then((m) => ({ default: m.PrivacyPage })))
+const TermsPage = lazy(() => import("@/components/TermsPage").then((m) => ({ default: m.TermsPage })))
+const FAQPage = lazy(() => import("@/components/FAQPage").then((m) => ({ default: m.FAQPage })))
+const ProjectsLanding = lazy(() => import("@/components/ProjectsLanding").then((m) => ({ default: m.ProjectsLanding })))
 
 function CursorGlow() {
   const glowRef = useRef<HTMLDivElement>(null)
@@ -83,29 +83,23 @@ function PageRouterSEO() {
   return null;
 }
 
-import { HeroScene } from "@/components/HeroScene"
-
 export function App() {
-  const isMobile = useIsMobile()
   return (
     <BrowserRouter>
       <div className="relative min-h-screen bg-background">
-        {isMobile && (
-          <div className="fixed inset-0 z-0 pointer-events-none opacity-40">
-            <HeroScene />
-          </div>
-        )}
         <PageRouterSEO />
         <CursorGlow />
         <Navbar />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/privacidad" element={<PrivacyPage />} />
-          <Route path="/terminos" element={<TermsPage />} />
-          <Route path="/faq" element={<FAQPage />} />
-          <Route path="/projects" element={<ProjectsLanding />} />
-          <Route path="/projects/:category" element={<ProjectsLanding />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-screen bg-background" />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/privacidad" element={<PrivacyPage />} />
+            <Route path="/terminos" element={<TermsPage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="/projects" element={<ProjectsLanding />} />
+            <Route path="/projects/:category" element={<ProjectsLanding />} />
+          </Routes>
+        </Suspense>
         <Footer />
       </div>
     </BrowserRouter>

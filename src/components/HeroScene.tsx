@@ -139,11 +139,12 @@ function OrbitingRing({ radius, speed, rotX, color, offset = 0 }: { radius: numb
   )
 }
 
-export function HeroScene() {
+export function HeroScene({ paused = false }: { paused?: boolean }) {
   const isMobile = useIsMobile()
 
   return (
     <Canvas 
+      frameloop={paused ? "never" : "always"}
       gl={{ 
         antialias: true, 
         alpha: true, 

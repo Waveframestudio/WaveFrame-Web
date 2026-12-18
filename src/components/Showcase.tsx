@@ -5,9 +5,31 @@ import * as THREE from "three"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useLanguage } from "@/lib/LanguageContext"
-import { WebGLErrorBoundary } from "@/lib/webgl"
+import { useWebGLSupport, WebGLErrorBoundary } from "@/lib/webgl"
+import { useInView } from "@/hooks/useInView"
 
 gsap.registerPlugin(ScrollTrigger)
+
+function CssCubeFallback() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center">
+      <div className="relative w-36 h-36" style={{ perspective: "600px" }}>
+        <div className="absolute inset-0" style={{ transformStyle: "preserve-3d", animation: "float 7s ease-in-out infinite, spin 12s linear infinite" }}>
+          {[
+            { transform: "translateZ(72px)", bg: "oklch(0.74 0.18 195 / 0.3)" },
+            { transform: "translateZ(-72px) rotateY(180deg)", bg: "oklch(0.74 0.18 195 / 0.2)" },
+            { transform: "rotateY(90deg) translateZ(72px)", bg: "oklch(0.65 0.2 260 / 0.3)" },
+            { transform: "rotateY(-90deg) translateZ(72px)", bg: "oklch(0.65 0.2 260 / 0.2)" },
+            { transform: "rotateX(90deg) translateZ(72px)", bg: "oklch(0.7 0.18 195 / 0.25)" },
+            { transform: "rotateX(-90deg) translateZ(72px)", bg: "oklch(0.7 0.18 195 / 0.15)" },
+          ].map((face, i) => (
+            <div key={i} className="absolute inset-0 border border-primary/40" style={{ transform: face.transform, background: face.bg }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 function ShowcaseCube() {
   const groupRef = useRef<THREE.Group>(null)
@@ -52,6 +74,8 @@ export function Showcase() {
   const sectionRef = useRef<HTMLElement>(null)
   const textRef = useRef<HTMLDivElement>(null)
   const visualRef = useRef<HTMLDivElement>(null)
+  const webgl = useWebGLSupport()
+  const { ref: canvasInViewRef, inView, hasEntered } = useInView("250px")
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -70,11 +94,6 @@ export function Showcase() {
     }, sectionRef)
     return () => ctx.revert()
   }, [])
-
-  const webgl = typeof window !== "undefined" && (() => {
-    const c = document.createElement("canvas")
-    return c.getContext("webgl") || c.getContext("experimental-webgl")
-  })()
 
   return (
     <section ref={sectionRef} id="showcase" className="relative pt-10 pb-32 overflow-hidden scroll-mt-32">
@@ -119,7 +138,7 @@ export function Showcase() {
                 </div>
                 <div>
                   <div className="text-sm font-semibold text-foreground mb-0.5">{item.title}</div>
-                  <div className="text-xs text-muted-foreground" dangerouslySetInnerHTML={{ __html: item.desc }} />
+                  <div className="text-xs text-muted-foreground">{item.desc}</div>
                 </div>
               </div>
             ))}
@@ -129,27 +148,11 @@ export function Showcase() {
         <div ref={visualRef} className="opacity-0 space-y-8">
           <div className="relative aspect-square w-full max-w-md mx-auto">
             <div className="absolute inset-0 bg-primary/5 rounded-3xl blur-2xl animate-pulse-glow" />
-            <div className="relative w-full h-full min-h-[360px] rounded-3xl overflow-hidden glass-card flex items-center justify-center">
-              {webgl ? (
-                <WebGLErrorBoundary fallback={
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="relative w-36 h-36" style={{ perspective: "600px" }}>
-                      <div className="absolute inset-0" style={{ transformStyle: "preserve-3d", animation: "float 7s ease-in-out infinite, spin 12s linear infinite" }}>
-                        {[
-                          { transform: "translateZ(72px)", bg: "oklch(0.74 0.18 195 / 0.3)" },
-                          { transform: "translateZ(-72px) rotateY(180deg)", bg: "oklch(0.74 0.18 195 / 0.2)" },
-                          { transform: "rotateY(90deg) translateZ(72px)", bg: "oklch(0.65 0.2 260 / 0.3)" },
-                          { transform: "rotateY(-90deg) translateZ(72px)", bg: "oklch(0.65 0.2 260 / 0.2)" },
-                          { transform: "rotateX(90deg) translateZ(72px)", bg: "oklch(0.7 0.18 195 / 0.25)" },
-                          { transform: "rotateX(-90deg) translateZ(72px)", bg: "oklch(0.7 0.18 195 / 0.15)" },
-                        ].map((face, i) => (
-                          <div key={i} className="absolute inset-0 border border-primary/40" style={{ transform: face.transform, background: face.bg }} />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                }>
+            <div ref={canvasInViewRef} className="relative w-full h-full min-h-[360px] rounded-3xl overflow-hidden glass-card flex items-center justify-center">
+              {webgl && hasEntered ? (
+                <WebGLErrorBoundary fallback={<CssCubeFallback />}>
                   <Canvas 
+                    frameloop={inView ? "always" : "never"}
                     camera={{ position: [0, 0, 4], fov: 50 }} 
                     gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }} 
                     dpr={[1, 1.5]}
@@ -165,22 +168,7 @@ export function Showcase() {
                   </Canvas>
                 </WebGLErrorBoundary>
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative w-36 h-36" style={{ perspective: "600px" }}>
-                    <div className="absolute inset-0" style={{ transformStyle: "preserve-3d", animation: "float 7s ease-in-out infinite, spin 12s linear infinite" }}>
-                      {[
-                        { transform: "translateZ(72px)", bg: "oklch(0.74 0.18 195 / 0.3)" },
-                        { transform: "translateZ(-72px) rotateY(180deg)", bg: "oklch(0.74 0.18 195 / 0.2)" },
-                        { transform: "rotateY(90deg) translateZ(72px)", bg: "oklch(0.65 0.2 260 / 0.3)" },
-                        { transform: "rotateY(-90deg) translateZ(72px)", bg: "oklch(0.65 0.2 260 / 0.2)" },
-                        { transform: "rotateX(90deg) translateZ(72px)", bg: "oklch(0.7 0.18 195 / 0.25)" },
-                        { transform: "rotateX(-90deg) translateZ(72px)", bg: "oklch(0.7 0.18 195 / 0.15)" },
-                      ].map((face, i) => (
-                        <div key={i} className="absolute inset-0 border border-primary/40" style={{ transform: face.transform, background: face.bg }} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <CssCubeFallback />
               )}
               <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute top-4 left-4 text-xs font-mono text-primary/60">

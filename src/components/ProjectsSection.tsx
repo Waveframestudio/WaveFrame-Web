@@ -14,22 +14,22 @@ interface ProjectItem {
 }
 
 const projectsRow1: ProjectItem[] = [
-  { name: "Rüne Car Rental", image: "/projects/rune.png", link: "#" },
-  { name: "SubUrban Store", image: "/projects/SubUrban.png", link: "#" },
-  { name: "GamerTech Store", image: "/projects/gamertech.jpeg", link: "#" },
-  { name: "Strong Gym", image: "/projects/StrongGym.jpeg", link: "#" },
-  { name: "Kiruki Make It Happen", image: "/projects/kiruki.png", link: "https://kiruki-makeit.netlify.app/" },
-  { name: "Wave Barber", image: "/projects/wave-barber.png", link: "https://wave-barbershop.netlify.app/" },
+  { name: "Rüne Car Rental", image: "/projects/rune.webp", link: "#" },
+  { name: "SubUrban Store", image: "/projects/SubUrban.webp", link: "#" },
+  { name: "GamerTech Store", image: "/projects/gamertech.webp", link: "#" },
+  { name: "Strong Gym", image: "/projects/StrongGym.webp", link: "#" },
+  { name: "Kiruki Make It Happen", image: "/projects/kiruki.webp", link: "https://kiruki-makeit.netlify.app/" },
+  { name: "Wave Barber", image: "/projects/wave-barber.webp", link: "https://wave-barbershop.netlify.app/" },
 ]
 
 const projectsRow2: ProjectItem[] = [
-  { name: "Landing Crunchy - Mi Gusto x Flamin' Hot", image: "/projects/landing-crunchy.png", link: "https://migusto.com.ar/crunchy/" },
-  { name: "QR Generator", image: "/projects/qr-generator.png", link: "https://www.migusto.com.ar/tools/QR/" },
+  { name: "Landing Crunchy - Mi Gusto x Flamin' Hot", image: "/projects/landing-crunchy.webp", link: "https://migusto.com.ar/crunchy/" },
+  { name: "QR Generator", image: "/projects/qr-generator.webp", link: "https://www.migusto.com.ar/tools/QR/" },
   { name: "AURA Social App", video: "/projects/AURA.mp4", link: "/projects/apps" },
   { name: "Password Generator", video: "/projects/passgen.mp4", link: "/projects/apps" },
-  { name: "Realtime Translate", image: "/projects/translate.png", link: "#" },
-  { name: "Massive email sender", image: "/projects/massive-emailsystem.png", link: "#" },
-  { name: "Photo Party App", image: "/projects/photo-party.png", link: "https://mis15bianca-recuerdos.netlify.app/" },
+  { name: "Realtime Translate", image: "/projects/translate.webp", link: "#" },
+  { name: "Massive email sender", image: "/projects/massive-emailsystem.webp", link: "#" },
+  { name: "Photo Party App", image: "/projects/photo-party.webp", link: "https://mis15bianca-recuerdos.netlify.app/" },
 ]
 
 export function ProjectsSection() {

@@ -21,7 +21,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "rune",
       name: "Rüne Car Rental",
-      image: "/projects/rune.png",
+      image: "/projects/rune.webp",
       link: "#",
       tags: ["React", "TailwindCSS", "Framer Motion", "Stripe"],
       descEs: "Alquiler de vehículos de alta gama con pasarela de reservas y pagos inteligente.",
@@ -30,7 +30,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "suburban",
       name: "SubUrban Store",
-      image: "/projects/SubUrban.png",
+      image: "/projects/SubUrban.webp",
       link: "#",
       tags: ["Next.js", "TailwindCSS", "Node.js", "MongoDB"],
       descEs: "Tienda e-commerce urbana de moda con filtros avanzados en tiempo real.",
@@ -39,7 +39,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "gamertech",
       name: "GamerTech Store",
-      image: "/projects/gamertech.jpeg",
+      image: "/projects/gamertech.webp",
       link: "#",
       tags: ["React", "GSAP", "Vite", "Supabase"],
       descEs: "E-commerce para hardware gamer con cotizador y armador de PCs custom.",
@@ -48,7 +48,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "stronggym",
       name: "Strong Gym",
-      image: "/projects/StrongGym.jpeg",
+      image: "/projects/StrongGym.webp",
       link: "#",
       tags: ["React", "TailwindCSS", "Firebase"],
       descEs: "Sitio institucional y panel de reservas integrados para gimnasio de alto rendimiento.",
@@ -57,7 +57,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "kiruki",
       name: "Kiruki Make It Happen",
-      image: "/projects/kiruki.png",
+      image: "/projects/kiruki.webp",
       link: "https://kiruki-makeit.netlify.app/",
       tags: ["React", "GSAP", "Smooth Scroll", "Creative UI"],
       descEs: "Landing page interactiva para productora audiovisual y estudio creativo.",
@@ -66,7 +66,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "wave-barber",
       name: "Wave Barber Shop",
-      image: "/projects/wave-barber.png",
+      image: "/projects/wave-barber.webp",
       link: "https://wave-barbershop.netlify.app/",
       tags: ["React", "TailwindCSS", "Firebase Auth", "Firestore"],
       descEs: "Sistema premium de turnos online y catálogo para barberías de alta gama.",
@@ -75,7 +75,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "landing-crunchy",
       name: "Landing Crunchy - Mi Gusto x Flamin' Hot",
-      image: "/projects/landing-crunchy.png",
+      image: "/projects/landing-crunchy.webp",
       link: "https://migusto.com.ar/crunchy/",
       tags: ["HTML", "Vanilla JS", "CSS Animations"],
       descEs: "Campaña publicitaria interactiva para el lanzamiento de empanadas Crunchy.",
@@ -86,7 +86,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "qr-generator",
       name: "QR Generator Studio",
-      image: "/projects/qr-generator.png",
+      image: "/projects/qr-generator.webp",
       link: "https://www.migusto.com.ar/tools/QR/",
       tags: ["React", "Vite", "TailwindCSS", "Canvas API"],
       descEs: "Generador avanzado de códigos QR dinámicos con branding y panel de analíticas.",
@@ -95,7 +95,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "translate",
       name: "Realtime Translate AI",
-      image: "/projects/translate.png",
+      image: "/projects/translate.webp",
       link: "#",
       tags: ["Next.js", "TailwindCSS", "WebRTC", "OpenAI API"],
       descEs: "Traducción de voz y texto en tiempo real usando modelos de inteligencia artificial.",
@@ -104,7 +104,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "massive-emailsystem",
       name: "Massive Email Sender",
-      image: "/projects/massive-emailsystem.png",
+      image: "/projects/massive-emailsystem.webp",
       link: "#",
       tags: ["React", "TailwindCSS", "Node.js", "Nodemailer", "Redis"],
       descEs: "Herramienta de envío masivo de correos corporativos con métricas y tasa de apertura.",
@@ -113,7 +113,7 @@ const PROJECTS_DATA: Record<"webs" | "apps" | "games", ProjectItem[]> = {
     {
       id: "photo-party",
       name: "Photo Party App",
-      image: "/projects/photo-party.png",
+      image: "/projects/photo-party.webp",
       link: "https://mis15bianca-recuerdos.netlify.app/",
       tags: ["React", "TailwindCSS", "Firebase Storage", "Realtime Database"],
       descEs: "Web App para compartir y proyectar fotos en eventos sociales mediante código QR.",
