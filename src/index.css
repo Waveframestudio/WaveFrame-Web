@@ -148,18 +148,16 @@ html.lenis, html.lenis body { height: auto; }
 .animate-spin-slow { animation: spin 12s linear infinite; }
 .animate-spin-reverse { animation: spin 15s linear infinite reverse; }
 
-/* Text Styles */
+/* Text Styles - Editorial */
 .text-gradient {
-  background: linear-gradient(135deg, #33ffb5 0%, #3dd6f5 33%, #6040ff 66%, #ff4081 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #d4eef6 55%, #3dd6f5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  background-size: 300% auto;
-  animation: gradient-shift 6s linear infinite;
 }
 
 .text-gradient-static {
-  background: linear-gradient(135deg, #33ffb5 0%, #3dd6f5 33%, #6040ff 66%, #ff4081 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #d4eef6 55%, #3dd6f5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -202,23 +200,15 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .cyber-button {
-  @apply relative overflow-hidden px-6 py-3 rounded-lg font-bold transition-all duration-300;
-  background: linear-gradient(90deg, #33ffb5, #3dd6f5, #6040ff, #ff4081);
-  background-size: 300% auto;
+  @apply relative overflow-hidden px-7 py-3.5 rounded-full font-semibold tracking-wide transition-all duration-300;
+  background: #f4f5f7;
   color: #060c14;
-  animation: gradient-shift 6s linear infinite;
 }
 
-.cyber-button::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%; width: 100%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-  transition: 0.5s;
-}
-
-.cyber-button:hover::before {
-  left: 100%;
+.cyber-button:hover {
+  background: #3dd6f5;
+  color: #060c14;
+  transform: translateY(-1px);
 }
 
 .glow-primary {

@@ -79,14 +79,29 @@ export function Showcase() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(textRef.current, { opacity: 0, x: -32 }, {
-        opacity: 1, x: 0, duration: 0.75, ease: "power3.out",
+      gsap.fromTo(textRef.current, { opacity: 0, y: 32 }, {
+        opacity: 1, y: 0, duration: 0.75, ease: "power3.out",
         scrollTrigger: { trigger: textRef.current, start: "top 80%" },
       })
-      gsap.fromTo(visualRef.current, { opacity: 0, x: 32 }, {
-        opacity: 1, x: 0, duration: 0.75, ease: "power3.out",
+      gsap.fromTo(visualRef.current, { opacity: 0, y: 32 }, {
+        opacity: 1, y: 0, duration: 0.75, ease: "power3.out",
         scrollTrigger: { trigger: visualRef.current, start: "top 80%" },
       })
+      gsap.fromTo(
+        ".showcase-cube-parallax",
+        { scale: 0.92, y: 24 },
+        {
+          scale: 1.04,
+          y: -24,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      )
       gsap.fromTo(".showcase-stat", { opacity: 0, y: 20 }, {
         opacity: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.08,
         scrollTrigger: { trigger: ".showcase-stats", start: "top 85%" },
@@ -96,49 +111,47 @@ export function Showcase() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="showcase" className="relative pt-10 pb-32 overflow-hidden scroll-mt-32">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-card/20 via-card/40 to-card/20" />
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[600px] h-[600px] bg-chart-2/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+    <section ref={sectionRef} id="showcase" className="relative py-24 md:py-36 overflow-hidden border-b border-white/[0.06] scroll-mt-24">
+      <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
         <div ref={textRef} className="space-y-8 opacity-0">
-          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 border border-border/40">
-            <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground">
-              {language === 'es' ? 'Sistemas & Automatización' : 'Systems & Automation'}
+          <div className="flex items-center gap-3">
+            <span className="text-[11px] font-mono tracking-[0.25em] uppercase text-primary">
+              02 / {language === 'es' ? 'Sistemas & Automatización' : 'Systems & Automation'}
             </span>
+            <span className="h-px flex-1 bg-white/10" />
           </div>
-          <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-[0.9]">
-            <span className="text-foreground block">{language === 'es' ? 'Sistemas de Alta Eficiencia' : 'High-Efficiency Systems'}</span>
+          <h2 className="text-4xl md:text-6xl font-black tracking-[-0.03em] leading-[0.95]">
+            <span className="text-white block">{language === 'es' ? 'Sistemas de Alta Eficiencia' : 'High-Efficiency Systems'}</span>
             <span className="text-gradient block">{language === 'es' ? 'Personales e Industriales.' : 'Personal & Industrial.'}</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed text-lg">
+          <p className="text-white/55 leading-relaxed text-base md:text-lg">
             {language === 'es' 
-              ? 'Diseñamos e implementamos arquitecturas de software avanzadas enfocadas en optimizar operaciones, eliminar cuellos de botella y multiplicar la productividad tanto en PyMEs como en grandes empresas.' 
-              : 'We design and implement advanced software architectures focused on optimizing operations, eliminating bottlenecks, and multiplying productivity across SMEs and enterprise companies.'}
+              ? 'Diseñamos e implementamos arquitecturas de software enfocadas en optimizar operaciones, eliminar cuellos de botella y multiplicar la productividad en PyMEs y empresas.' 
+              : 'We design and implement software architectures focused on optimizing operations, eliminating bottlenecks, and multiplying productivity across SMEs and enterprises.'}
           </p>
-          <div className="space-y-4">
+          <div className="border-t border-white/10">
             {[
               { 
+                code: "01",
                 title: language === 'es' ? "Automatización de Procesos Críticos" : "Critical Process Automation", 
                 desc: language === 'es' ? "Flujos de trabajo inteligentes que reducen tiempos operativos y eliminan errores humanos." : "Intelligent workflows that reduce operational time and eliminate human errors." 
               },
               { 
+                code: "02",
                 title: language === 'es' ? "Sistemas Industriales & ERP/CRM A Medida" : "Industrial Systems & Custom ERP/CRM", 
                 desc: language === 'es' ? "Plataformas robustas conectadas en tiempo real para control total de planta y negocio." : "Robust real-time connected platforms for total plant and business control." 
               },
               { 
+                code: "03",
                 title: language === 'es' ? "Eficiencia Personal & Empresarial" : "Personal & Enterprise Efficiency", 
                 desc: language === 'es' ? "Herramientas hechas a la medida exacta de las necesidades de tu equipo para escalar." : "Tools custom-built to match your team's exact needs to scale effortlessly." 
               },
-            ].map((item, i) => (
-              <div key={i} className="flex gap-4 p-4 rounded-xl border border-border/30 hover:border-primary/30 transition-colors duration-300 group">
-                <div className="w-5 h-5 rounded-full border border-primary/50 flex items-center justify-center shrink-0 mt-0.5 group-hover:border-primary transition-colors">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                </div>
+            ].map((item) => (
+              <div key={item.code} className="flex gap-4 py-5 border-b border-white/10 group">
+                <span className="font-mono text-xs text-primary pt-0.5">{item.code}</span>
                 <div>
-                  <div className="text-sm font-semibold text-foreground mb-0.5">{item.title}</div>
-                  <div className="text-xs text-muted-foreground">{item.desc}</div>
+                  <div className="text-sm font-bold text-white group-hover:text-primary transition-colors mb-1">{item.title}</div>
+                  <div className="text-xs md:text-sm text-white/50 leading-relaxed">{item.desc}</div>
                 </div>
               </div>
             ))}
@@ -146,9 +159,8 @@ export function Showcase() {
         </div>
 
         <div ref={visualRef} className="opacity-0 space-y-8">
-          <div className="relative aspect-square w-full max-w-md mx-auto">
-            <div className="absolute inset-0 bg-primary/5 rounded-3xl blur-2xl animate-pulse-glow" />
-            <div ref={canvasInViewRef} className="relative w-full h-full min-h-[360px] rounded-3xl overflow-hidden glass-card flex items-center justify-center">
+          <div className="showcase-cube-parallax relative aspect-square w-full max-w-md mx-auto">
+            <div ref={canvasInViewRef} className="relative w-full h-full min-h-[360px] rounded-2xl overflow-hidden border border-white/10 bg-[#080e18] flex items-center justify-center">
               {webgl && hasEntered ? (
                 <WebGLErrorBoundary fallback={<CssCubeFallback />}>
                   <Canvas 
@@ -186,15 +198,15 @@ export function Showcase() {
             </div>
           </div>
 
-          <div className="showcase-stats grid grid-cols-3 gap-4">
+          <div className="showcase-stats grid grid-cols-3 border-t border-b border-white/10 divide-x divide-white/10">
             {[
               { value: "100%", label: language === 'es' ? "Código a medida" : "Custom-built code" },
               { value: "< 1s", label: language === 'es' ? "Carga optimizada" : "Optimized load" },
               { value: "End-to-End", label: language === 'es' ? "Diseño + Despliegue" : "Design + Deploy" },
             ].map((stat, i) => (
-              <div key={i} className="showcase-stat opacity-0 glass-card rounded-xl p-4 text-center">
-                <div className="text-2xl font-black text-gradient-static">{stat.value}</div>
-                <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+              <div key={i} className="showcase-stat opacity-0 py-5 px-3 text-center">
+                <div className="text-xl md:text-2xl font-black text-white">{stat.value}</div>
+                <div className="text-[11px] font-mono text-white/45 mt-1">{stat.label}</div>
               </div>
             ))}
           </div>

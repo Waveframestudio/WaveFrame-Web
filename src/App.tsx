@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from "react"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import { gsap } from "gsap"
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom"
 import { Navbar } from "@/components/Navbar"
@@ -10,6 +10,11 @@ import { ProjectsSection } from "@/components/ProjectsSection"
 import { CTASection } from "@/components/CTASection"
 import { Footer } from "@/components/Footer"
 import { useIsMobile } from "@/hooks/useIsMobile"
+import { useWebGLSupport, WebGLErrorBoundary } from "@/lib/webgl"
+
+const ScrollBubbleScene = lazy(() =>
+  import("@/components/ScrollBubbleScene").then((m) => ({ default: m.ScrollBubbleScene }))
+)
 
 const PrivacyPage = lazy(() => import("@/components/PrivacyPage").then((m) => ({ default: m.PrivacyPage })))
 const TermsPage = lazy(() => import("@/components/TermsPage").then((m) => ({ default: m.TermsPage })))
@@ -50,15 +55,33 @@ function CursorGlow() {
 }
 
 function HomePage() {
+  const webGLAvailable = useWebGLSupport()
+  const [sceneReady, setSceneReady] = useState(false)
+
   return (
-    <main>
-      <Hero />
-      <Features />
-      <Showcase />
-      <AboutSection />
-      <ProjectsSection />
-      <CTASection />
-    </main>
+    <div id="home-scroll-root" className="relative">
+      {webGLAvailable && (
+        <div
+          className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-700 ${
+            sceneReady ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <WebGLErrorBoundary>
+            <Suspense fallback={null}>
+              <ScrollBubbleScene onReady={() => setSceneReady(true)} />
+            </Suspense>
+          </WebGLErrorBoundary>
+        </div>
+      )}
+      <main className="relative z-10">
+        <Hero />
+        <Features />
+        <Showcase />
+        <AboutSection />
+        <ProjectsSection />
+        <CTASection />
+      </main>
+    </div>
   )
 }
 

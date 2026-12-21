@@ -1,27 +1,17 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useLanguage } from "@/lib/LanguageContext"
-import { FallbackOrb } from "./Hero"
-import { HeroScene } from "./HeroScene"
 
 gsap.registerPlugin(ScrollTrigger)
 
 export function TermsPage() {
   const { language } = useLanguage()
   const containerRef = useRef<HTMLDivElement>(null)
-  const [webGLAvailable, setWebGLAvailable] = useState(true)
 
   useEffect(() => {
     window.scrollTo(0, 0)
 
-    try {
-      const canvas = document.createElement("canvas")
-      setWebGLAvailable(!!(window.WebGLRenderingContext && (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))))
-    } catch (e) {
-      setWebGLAvailable(false)
-    }
-    
     const ctx = gsap.context(() => {
       // Reveal background elements
       gsap.to(".terms-bg-canvas", { opacity: 0.15, duration: 2, ease: "power2.out" })
@@ -119,10 +109,8 @@ export function TermsPage() {
 
   return (
     <div ref={containerRef} className="relative min-h-screen pt-28 lg:pt-40 pb-32 bg-[#060c14]">
-      {/* 1:1 BACKGROUND CLONE FROM HERO - Fixed to viewport for performance */}
-      <div className="terms-bg-canvas fixed inset-0 z-0 opacity-0 pointer-events-none">
-        {webGLAvailable ? <HeroScene /> : <FallbackOrb />}
-      </div>
+      {/* Subtle editorial background */}
+      <div className="terms-bg-canvas fixed inset-0 z-0 opacity-0 pointer-events-none bg-[radial-gradient(circle_at_50%_20%,rgba(61,214,245,0.08),transparent_60%)]" />
 
       {/* Grain/Noise Overlay */}
       <div className="fixed inset-0 pointer-events-none z-[1] bg-noise opacity-[0.03]" />

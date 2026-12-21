@@ -1,30 +1,28 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useLanguage } from "@/lib/LanguageContext"
-import { useIsMobile } from "@/hooks/useIsMobile"
-import { useInView } from "@/hooks/useInView"
 
-const HeroScene = lazy(() => import("./HeroScene").then((m) => ({ default: m.HeroScene })))
+gsap.registerPlugin(ScrollTrigger)
 
 export function HUD() {
   return (
     <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
-      {/* Subtle editorial frame */}
-      <div className="hud-element absolute top-24 left-6 md:top-32 md:left-10 space-y-1.5 opacity-0">
+      <div className="hud-element absolute top-24 left-6 md:top-28 md:left-10 space-y-1.5 opacity-0">
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-          <span className="text-[9px] md:text-[10px] font-semibold tracking-[0.25em] uppercase text-white/40">
+          <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-white/45">
             Buenos Aires · AR
           </span>
         </div>
-        <div className="w-12 h-px bg-gradient-to-r from-primary/40 to-transparent" />
+        <div className="w-12 h-px bg-white/15" />
       </div>
 
-      <div className="hud-element absolute bottom-24 right-6 md:bottom-20 md:right-10 text-right space-y-1 opacity-0 hidden md:block">
-        <div className="text-[10px] font-semibold tracking-[0.25em] uppercase text-white/35">
+      <div className="hud-element absolute top-24 right-6 md:top-28 md:right-10 text-right space-y-1 opacity-0 hidden md:block">
+        <div className="text-[10px] font-mono tracking-[0.25em] uppercase text-white/45">
           WaveFrame Studio
         </div>
-        <div className="font-mono text-[11px] text-white/50">
+        <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/30">
           Web · Apps · Sistemas
         </div>
       </div>
@@ -59,69 +57,120 @@ const phrasesEN = [
   ["Web", "Experiences"],
 ]
 
-import { useWebGLSupport, WebGLErrorBoundary } from "@/lib/webgl"
-
 export function Hero() {
   const { language, t } = useLanguage()
-  const isMobile = useIsMobile()
-  const phrases = language === 'es' ? phrasesES : phrasesEN
-  
-  const webGLAvailable = useWebGLSupport()
-  const { ref: canvasInViewRef, inView: isHeroInView } = useInView("100px")
-  const [sceneReady, setSceneReady] = useState(false)
-  const [phraseIndex] = useState(() => Math.floor(Math.random() * phrasesES.length))
+  const phrases = language === "es" ? phrasesES : phrasesEN
+
+  const [phraseIndex, setPhraseIndex] = useState(() => Math.floor(Math.random() * phrasesES.length))
   const currentPhrase = phrases[phraseIndex] ?? phrases[0]
-  const titleRef = useRef<HTMLHeadingElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
+  const isFirstRender = useRef(true)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const lines = containerRef.current?.querySelectorAll(".title-line")
+      if (!lines || lines.length === 0) {
+        setPhraseIndex((prev) => (prev + 1) % phrasesES.length)
+        return
+      }
+      gsap.to(lines, {
+        opacity: 0,
+        filter: "blur(8px)",
+        y: -8,
+        duration: 0.45,
+        stagger: 0.06,
+        ease: "power2.inOut",
+        onComplete: () => {
+          setPhraseIndex((prev) => (prev + 1) % phrasesES.length)
+        },
+      })
+    }, 5000)
+
+    return () => clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+    const lines = containerRef.current?.querySelectorAll(".title-line")
+    if (!lines || lines.length === 0) return
+    gsap.fromTo(
+      lines,
+      { opacity: 0, filter: "blur(8px)", y: 10 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.75, stagger: 0.08, ease: "power3.out" }
+    )
+  }, [phraseIndex])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Initial State
-      gsap.set([".title-reveal", ".hero-description", ".hero-cta", ".scroll-indicator"], {
-        opacity: 0
+      gsap.set([".hero-badge", ".hero-description", ".hero-cta", ".scroll-indicator"], {
+        opacity: 0,
       })
 
-      // 2. Crisp Editorial Entrance Timeline
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } })
 
       tl.to(".hud-element", {
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.1
-        })
-        .fromTo(".title-reveal",
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.75, stagger: 0.12 },
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.08,
+      })
+        .fromTo(
+          ".hero-badge",
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.55 },
+          "-=0.4"
+        )
+        .fromTo(
+          ".title-line",
+          { yPercent: 110, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power4.out" },
+          "-=0.35"
+        )
+        .fromTo(
+          ".hero-description",
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.65 },
           "-=0.5"
         )
-        .to(".hero-description", {
-          opacity: 1,
-          y: 0,
-          duration: 0.65
-        }, "-=0.45")
-        .to(".scroll-indicator", {
-          opacity: 1,
-          duration: 0.6
-        }, "-=0.45")
-        .fromTo(".hero-cta",
+        .fromTo(
+          ".hero-cta",
           { opacity: 0, y: 14 },
           { opacity: 1, y: 0, duration: 0.55, stagger: 0.08 },
           "-=0.4"
         )
+        .to(
+          ".scroll-indicator",
+          { opacity: 1, duration: 0.6 },
+          "-=0.35"
+        )
 
-      // 3. Subtle Parallax Mouse Move
+      // Editorial scroll parallax (scrub)
+      gsap.to(".hero-parallax-text", {
+        y: -90,
+        opacity: 0.15,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      })
+
       const handleMouseMove = (e: MouseEvent) => {
         const { clientX, clientY } = e
-        const xPos = (clientX / window.innerWidth - 0.5) * 30
-        const yPos = (clientY / window.innerHeight - 0.5) * 30
+        const xPos = (clientX / window.innerWidth - 0.5) * 20
+        const yPos = (clientY / window.innerHeight - 0.5) * 20
         gsap.to(".hud-element", {
           x: xPos,
           y: yPos,
-          duration: 1.2,
+          duration: 1.1,
           ease: "power2.out",
         })
       }
-      window.addEventListener("mousemove", handleMouseMove)
+      window.addEventListener("mousemove", handleMouseMove, { passive: true })
       return () => window.removeEventListener("mousemove", handleMouseMove)
     }, containerRef)
 
@@ -132,84 +181,59 @@ export function Hero() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-between pt-32 pb-10 md:pt-40 md:pb-12 overflow-hidden border-b border-white/[0.06]"
     >
-      {/* Grain/Noise Overlay */}
-      <div className="absolute inset-0 pointer-events-none z-[1] bg-noise opacity-[0.03]" />
-
-      {/* HUD Layers */}
       <HUD />
 
-      {/* 3D Scene - Only local on desktop */}
-      {!isMobile && (
-        <div
-          ref={canvasInViewRef}
-          className={`hero-canvas-container absolute inset-0 z-0 pointer-events-none transition-opacity duration-700 ${
-            !webGLAvailable || sceneReady ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <WebGLErrorBoundary fallback={<FallbackOrb />}>
-            {webGLAvailable ? (
-              <Suspense fallback={null}>
-                <HeroScene paused={!isHeroInView} onReady={() => setSceneReady(true)} />
-              </Suspense>
-            ) : (
-              <FallbackOrb />
-            )}
-          </WebGLErrorBoundary>
-        </div>
-      )}
-
-      {/* Main Content */}
-      <div className="relative z-20 max-w-7xl mx-auto px-6 text-center mt-[-5vh] md:mt-[-10vh]">
-        <div className="space-y-6 md:space-y-8">
-          <div className="flex flex-col items-center">
-            <div className="title-reveal inline-flex items-center gap-2 glass px-4 py-1.5 md:px-5 md:py-2 rounded-full border border-white/10 mb-6 md:mb-8">
-              <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-primary animate-ping" />
-              <span className="text-[8px] md:text-xs font-black tracking-[0.2em] md:tracking-[0.4em] uppercase text-white/70 whitespace-nowrap">{t('hero.badge')}</span>
-            </div>
-
-            <h1 ref={titleRef} className="text-4xl sm:text-6xl md:text-[9vw] font-black leading-[1.1] md:leading-[0.85] tracking-tighter text-white uppercase italic overflow-visible py-2">
-              <span className="title-reveal title-glitch block md:whitespace-nowrap">{currentPhrase[0]}</span>
-              <span className="title-reveal text-gradient block not-italic md:whitespace-nowrap">{currentPhrase[1]}</span>
-            </h1>
+      {/* Main Editorial Content */}
+      <div className="hero-parallax-text relative z-20 max-w-7xl mx-auto px-6 w-full my-auto text-center">
+        <div className="flex flex-col items-center">
+          <div className="hero-badge inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-black/30 backdrop-blur-md mb-8">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+            <span className="text-[10px] md:text-[11px] font-mono tracking-[0.22em] uppercase text-white/70 whitespace-nowrap">
+              {t("hero.badge")}
+            </span>
           </div>
 
-          <p className="hero-description max-w-2xl mx-auto text-base md:text-2xl text-white/40 font-medium leading-relaxed translate-y-10 px-4 md:px-0">
-            {t('hero.desc')}
+          <h1 className="text-5xl sm:text-7xl md:text-[8.2vw] font-black leading-[0.9] tracking-[-0.04em] text-white uppercase not-italic overflow-visible py-2">
+            <span className="block overflow-hidden py-1">
+              <span className="title-line block md:whitespace-nowrap">{currentPhrase[0]}</span>
+            </span>
+            <span className="block overflow-hidden py-1">
+              <span className="title-line text-gradient block font-light tracking-[-0.03em] md:whitespace-nowrap">{currentPhrase[1]}</span>
+            </span>
+          </h1>
+
+          <p className="hero-description max-w-xl mx-auto text-base md:text-lg text-white/55 font-normal leading-relaxed mt-8 px-4 md:px-0">
+            {t("hero.desc")}
           </p>
         </div>
       </div>
 
-      {/* Decorative side text */}
-      <div className="absolute left-10 top-1/2 -translate-y-1/2 hidden xl:block">
-        <div className="text-[10px] font-bold tracking-[0.5em] uppercase text-white/10 origin-left -rotate-90">
-          {t('hero.side')}
-        </div>
-      </div>
-
-      {/* Bottom Scroll Indicator & CTAs */}
-      <div className="scroll-indicator absolute bottom-16 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-6 md:gap-10 w-full max-w-4xl px-6 z-30">
-        <div className="flex flex-row md:flex-row items-center justify-center gap-4 md:gap-16 w-full">
-          <button
-            onClick={() => document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="hero-cta cyber-button px-4 py-2.5 md:px-10 md:py-5 text-[9px] md:text-base w-auto"
-          >
-            {t('hero.cta.connect')}
-          </button>
-          
-          <div className="hidden md:block w-px h-24 bg-gradient-to-b from-white/20 via-white/20 to-transparent relative overflow-hidden shrink-0">
-            <div className="absolute top-0 left-0 w-full h-full bg-primary animate-scroll-line" />
+      {/* Bottom Editorial Action Bar */}
+      <div className="scroll-indicator relative z-30 max-w-7xl mx-auto px-6 w-full pt-8">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/10 pt-6">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => document.getElementById("cta")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              className="hero-cta cyber-button text-xs md:text-sm"
+            >
+              {t("hero.cta.connect")}
+            </button>
+            <button
+              onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              className="hero-cta px-5 py-3 rounded-full border border-white/15 hover:border-white/40 text-xs font-semibold tracking-wider uppercase text-white/75 hover:text-white transition-colors"
+            >
+              {t("hero.cta.how")}
+            </button>
           </div>
 
-          <button
-            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="hero-cta px-4 py-2 md:py-5 font-black text-white/50 hover:text-white transition-colors tracking-widest uppercase text-[8px] md:text-xs whitespace-nowrap"
-          >
-            {t('hero.cta.how')}
-          </button>
+          <div className="hidden md:flex items-center gap-3 text-[10px] font-mono tracking-[0.25em] uppercase text-white/35">
+            <span>{t("hero.scroll")}</span>
+            <span className="w-8 h-px bg-white/25" />
+            <span>01</span>
+          </div>
         </div>
-        <span className="hidden md:block text-[10px] font-black tracking-[0.3em] uppercase text-white/20">{t('hero.scroll')}</span>
       </div>
     </section>
   )
